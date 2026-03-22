@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Registration Form — SVCET</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <div class="form-card">
+
+      <!-- Header -->
+      <div class="header">
+        <h1>📋 Student Registration</h1>
+        <p>Sri Venkateswara College of Engineering &amp; Technology</p>
+      </div>
+
+      <!-- Form -->
+      <form id="regForm" novalidate>
+
+        <!-- Full Name -->
+        <div class="field">
+          <label for="fullname">Full Name <span class="req">*</span></label>
+          <input type="text" id="fullname" placeholder="e.g. Ravi Kumar" autocomplete="off"/>
+          <span class="err" id="err-fullname"></span>
+        </div>
+
+        <!-- Email -->
+        <div class="field">
+          <label for="email">Email Address <span class="req">*</span></label>
+          <input type="email" id="email" placeholder="e.g. ravi@gmail.com" autocomplete="off"/>
+          <span class="err" id="err-email"></span>
+        </div>
+
+        <!-- Phone -->
+        <div class="field">
+          <label for="phone">Phone Number <span class="req">*</span></label>
+          <input type="tel" id="phone" placeholder="10-digit number" autocomplete="off"/>
+          <span class="err" id="err-phone"></span>
+        </div>
+
+        <!-- Password -->
+        <div class="field">
+          <label for="password">Password <span class="req">*</span></label>
+          <div class="pw-wrap">
+            <input type="password" id="password" placeholder="Create a strong password"/>
+            <button type="button" id="togglePw">👁</button>
+          </div>
+          <!-- Strength bar -->
+          <div class="strength-track"><div id="strength-bar"></div></div>
+          <span id="strength-text"></span>
+          <span class="err" id="err-password"></span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="field">
+          <label for="confirm">Confirm Password <span class="req">*</span></label>
+          <div class="pw-wrap">
+            <input type="password" id="confirm" placeholder="Re-enter your password"/>
+            <button type="button" id="toggleConfirm">👁</button>
+          </div>
+          <span class="err" id="err-confirm"></span>
+        </div>
+
+        <!-- Gender -->
+        <div class="field">
+          <label>Gender <span class="req">*</span></label>
+          <div class="radio-row">
+            <label class="radio-opt"><input type="radio" name="gender" value="Male"/>  Male</label>
+            <label class="radio-opt"><input type="radio" name="gender" value="Female"/> Female</label>
+            <label class="radio-opt"><input type="radio" name="gender" value="Other"/>  Other</label>
+          </div>
+          <span class="err" id="err-gender"></span>
+        </div>
+
+        <!-- Terms -->
+        <div class="field">
+          <label class="terms-label">
+            <input type="checkbox" id="terms"/>
+            I agree to the <a href="#">Terms &amp; Conditions</a>
+          </label>
+          <span class="err" id="err-terms"></span>
+        </div>
+
+        <button type="submit" class="submit-btn">Register Now →</button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Modal — hidden until form is valid and submitted -->
+  <div class="modal-bg" id="modal">
+    <div class="modal-box">
+      <div class="modal-icon">🎉</div>
+      <h2>Registration Successful!</h2>
+      <p>Welcome to SVCET! Your account has been created.</p>
+      <button onclick="closeModal()">OK, Continue</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
